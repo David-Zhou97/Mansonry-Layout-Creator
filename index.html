@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masonry Layout Creator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="toolbar">
+      <h1>Masonry Layout Creator</h1>
+      <div class="toolbar-controls">
+        <label class="columns-label">
+          Columns:
+          <input type="number" id="columnCount" min="2" max="8" value="4">
+        </label>
+        <label class="gap-label">
+          Gap (px):
+          <input type="number" id="gapSize" min="0" max="40" value="8">
+        </label>
+        <label class="radius-label">
+          Corner Radius (px):
+          <input type="number" id="cornerRadius" min="0" max="50" value="12">
+        </label>
+        <button id="exportBtn" class="btn btn-export" disabled>Export as PNG</button>
+        <button id="clearBtn" class="btn btn-clear" disabled>Clear All</button>
+      </div>
+    </header>
+
+    <div class="canvas-wrapper">
+      <div id="canvas" class="canvas">
+        <div id="dropzone" class="dropzone">
+          <div class="dropzone-content">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <p>Drop images here or click to upload</p>
+            <span class="dropzone-hint">Supports JPG, PNG, WebP, GIF</span>
+          </div>
+          <input type="file" id="fileInput" multiple accept="image/*" hidden>
+        </div>
+        <div id="masonryGrid" class="masonry-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="masonry.js"></script>
+</body>
+</html>
